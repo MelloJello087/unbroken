@@ -37,6 +37,7 @@ To try it in a normal browser, run `tools/standalone.sh` and open `dist/index.ht
 
 `mobile/` wraps the same screens in an Android app with Capacitor. On GitHub, the **Android app** workflow builds it on every push to the `android-app` branch; download `motif-apk` from the finished run and open `motif.apk` on the phone.
 
+- Accounts need the `SUPABASE_PUBLISHABLE_KEY` Actions secret. Without it the app saves only on the phone, and uninstalling erases those streaks, so use Copy backup first.
 - This is a test (debug) build. Each build is signed with a new throwaway key, so to update you uninstall the old one first. Streaks saved to an account come back when you log in.
 - Phone notifications are not built yet, and "Save backup file" is hidden (use Copy backup).
 

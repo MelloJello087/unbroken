@@ -23,7 +23,13 @@ jobs:
           SUPABASE_URL: https://balhwwuhluzebtiqpfah.supabase.co
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
           BUILD_NUMBER: ${{ github.run_number }}
-        run: sh mobile/build.sh
+        run: |
+          # Without the key the app still builds, but it has no accounts and saves only on the phone.
+          if [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::warning::SUPABASE_PUBLISHABLE_KEY is not set, so this build has no accounts."
+            unset SUPABASE_URL
+          fi
+          sh mobile/build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: motif-apk
