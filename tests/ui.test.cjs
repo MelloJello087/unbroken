@@ -827,3 +827,20 @@ test('the note: Check opens the streak, the dismiss button hides it, and it stay
   assert.equal((await unsureNote(r.page)).length, 0, 'stays dismissed');
   noErrors(errors);
 });
+
+test('Android app: with an account, Settings offers Copy backup but not Save backup file', async () => {
+  // A stand-in account service that is already logged in and holds nothing.
+  const account = native => {
+    window.UNBROKEN_CONFIG = { supabaseUrl: 'https://test.invalid', supabaseKey: 'test-only' };
+    if (native) window.Capacitor = {};
+    const query = () => { const q = { then: ok => ok({ data: [], error: null }) }; for (const m of ['select', 'eq', 'upsert', 'insert', 'update', 'delete']) q[m] = () => q; q.maybeSingle = async () => ({ data: null, error: null }); return q; };
+    window.supabase = { createClient: () => ({ from: query, auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session: { user: { id: 'u_me', email: 'me@example.com' } } } }) } }) };
+  };
+  for (const native of [false, true]) {
+    const { page, errors } = await openClaude({ init: account, initArg: native });
+    await page.tap('#btnSettings'); await page.waitForTimeout(400);
+    assert.equal(await page.$$eval('[data-act="copy"]', x => x.length), 1);
+    assert.equal(await page.$$eval('[data-act="saveFile"]', x => x.length), native ? 0 : 1);
+    noErrors(errors);
+  }
+});

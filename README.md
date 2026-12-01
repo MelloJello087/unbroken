@@ -33,6 +33,13 @@ Inside Claude, sign-in, saving, friends and the photo check all go through the v
 
 To try it in a normal browser, run `tools/standalone.sh` and open `dist/index.html`.
 
+## Android app
+
+`mobile/` wraps the same screens in an Android app with Capacitor. On GitHub, the **Android app** workflow builds it on every push to the `android-app` branch; download `motif-apk` from the finished run and open `motif.apk` on the phone.
+
+- This is a test (debug) build. Each build is signed with a new throwaway key, so to update you uninstall the old one first. Streaks saved to an account come back when you log in.
+- Phone notifications are not built yet, and "Save backup file" is hidden (use Copy backup).
+
 ## Keeping secrets out
 
 Passwords, keys, tokens and codes never go in this repository. A check blocks them before every commit and again on GitHub. After cloning, turn on the local check once:

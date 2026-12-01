@@ -1,0 +1,13 @@
+{
+  "name": "motif-android",
+  "private": true,
+  "description": "Wraps Motif's one-file app in an Android app (Capacitor)",
+  "dependencies": {
+    "@capacitor/android": "8.5.2",
+    "@capacitor/core": "8.5.2",
+    "@supabase/supabase-js": "2.45.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.2"
+  }
+}

@@ -1,0 +1,31 @@
+name: Android app
+on:
+  push:
+    branches: [android-app]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh tools/check-secrets.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build
+        env:
+          SUPABASE_URL: https://balhwwuhluzebtiqpfah.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: sh mobile/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motif-apk
+          path: mobile/motif.apk
+          if-no-files-found: error

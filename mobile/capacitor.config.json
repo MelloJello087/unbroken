@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.mellojello087.motif",
+  "appName": "Motif",
+  "webDir": "www",
+  "backgroundColor": "#0f1712",
+  "plugins": {
+    "SystemBars": { "style": "DARK" }
+  }
+}

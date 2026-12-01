@@ -1824,7 +1824,8 @@ function useAccount(session){
     me:async()=>({id:uid,name:'',avatarUrl:'',color:'#888',email:acct.email,isOwner:false,canEdit:false})};
   const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);return {status:'saved'};}};
   const db=shimDb(uid);
-  window.claude={use:async n=>n==='db'?db:n==='user'?user:n==='downloads'?downloads:null};
+  // The Android app can't save a downloaded file this way, so it offers Copy backup only.
+  window.claude={use:async n=>n==='db'?db:n==='user'?user:n==='downloads'&&!window.Capacitor?downloads:null};
   store.mode='connecting';connect();
 }
 const netErr=e=>!!e&&(e.status===0||/fetch|network|load failed/i.test(String(e.name)+' '+String(e.message)));
